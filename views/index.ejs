@@ -1,0 +1,26 @@
+<div class="author">
+    <h1 class="author__heading">Hi, I am Ayush</h1>
+    <P class="author__body">Web developer and learner</P>
+</div>
+
+<img src="https://dm0qx8t0i9gc9.cloudfront.net/thumbnails/video/SE6H2xwPmjlia3kue/videoblocks-person-looking-through-picture-window-out-at-stormy-sea_sasyaygf7_thumbnail-1080_08.png" alt="the person is looking out through the window" width="981" height="528">
+
+<section class="articles">
+    <h2 class="articles__heading">Latest Posts</h2>
+    <ul class="article-ul">
+        <%for(post of data){%>
+        
+        <li>
+            <a href="post/<%= post._id %>">
+                <span><%= post.title %></span>
+                <span class="article-list__date"><%= post.createdAt.toDateString() %></span>
+            </a>
+        </li>
+    <%}%>
+    </ul>
+
+<% if(nextPage !== null){%> 
+    <a href="/?page=<%= nextPage %>" class="pagination">&lt;View Older Posts</a>
+     <%}%>
+
+</section>
